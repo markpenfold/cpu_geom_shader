@@ -117,7 +117,7 @@ export function updatePlane9(geo, aggregatedEvents, curve_points = 64) {
   const blurH = blurHeights(logHeights, gridSize, 1);
 
 
-  const heightTexture = createTextureFromArray(blurH);
+  const heightTexture = createTextureFromArray(logHeights);
   
   
 
@@ -126,7 +126,7 @@ export function updatePlane9(geo, aggregatedEvents, curve_points = 64) {
   let minHeight = Infinity;
 
   for (let i = 0; i < vertexCount; i++) {
-    const h = blurH[i] ?? 0;
+    const h = logHeights[i] ?? 0;
     heights[i] = h;
     if (h > maxHeight) maxHeight = h;
     if (h < minHeight) minHeight = h;
